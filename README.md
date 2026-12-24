@@ -1,29 +1,25 @@
 # ybhov.com
 
-Welcome to the code for my website!<br> The frontend framework used is VueJS. The site is hosted on a S3 Bucket in AWS, all infrastructure was made with the code located in the CDK folder.<br>
-<br>
-To build and run locally Bun it used.
+My personal website: a single Vue page, served from S3 through CloudFront.
+The infrastructure is managed with [OpenTofu](https://opentofu.org) in [`infra/`](infra/README.md).
 
-## Project Setup
+## Development
+
+Requires [Bun](https://bun.sh).
 
 ```sh
 bun install
+bun dev            # local dev server
+bun run lint
+bun run build      # type-check and build to dist/
+bun run test:e2e   # Playwright tests against the build
 ```
 
-### Compile and Hot-Reload for Development
+The first time you run the tests, install a browser with `bunx playwright install chromium`.
 
-```sh
-bun dev
-```
+Work history lives in `src/employment.json`; everything else on the page is in `src/App.vue`.
 
-### Type-Check, Compile and Minify for Production
+## Deployment
 
-```sh
-bun build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-bun lint
-```
+Pushing to `main` builds, tests and deploys the site. The deploy step is skipped until the
+infrastructure has been set up, as described in [`infra/README.md`](infra/README.md).

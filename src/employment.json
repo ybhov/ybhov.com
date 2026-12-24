@@ -1,0 +1,38 @@
+[
+  {
+    "company": "Sharpen",
+    "position": "Engineering Manager",
+    "startDate": "June 2025",
+    "endDate": "Current"
+  },
+  {
+    "company": "Sharpen",
+    "position": "Software Engineer Team Lead",
+    "startDate": "June 2024",
+    "endDate": "May 2025"
+  },
+  {
+    "company": "Sharpen",
+    "position": "Software Engineer II",
+    "startDate": "Oct 2023",
+    "endDate": "May 2024"
+  },
+  {
+    "company": "Plum Voice",
+    "position": "Senior Software Engineer",
+    "startDate": "Mar 2023",
+    "endDate": "Sep 2023"
+  },
+  {
+    "company": "Plum Voice",
+    "position": "Software Engineer",
+    "startDate": "Sep 2021",
+    "endDate": "Feb 2023"
+  },
+  {
+    "company": "Plum Voice",
+    "position": "Junior Software Engineer",
+    "startDate": "Sep 2020",
+    "endDate": "Aug 2021"
+  }
+]

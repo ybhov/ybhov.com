@@ -14,8 +14,8 @@ dist-ssr
 coverage
 *.local
 
-/cypress/videos/
-/cypress/screenshots/
+/playwright-report/
+/test-results/
 
 # Editor directories and files
 .vscode/*
@@ -29,10 +29,11 @@ coverage
 
 *.tsbuildinfo
 
-#CDK Specific Items
-*cdk.out
-*.cdk.staging
-cdk/*.js
-cdk/!jest.config.js
-cdk/*.d.ts
-cdk/node_modules
+# OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!infra/terraform.tfvars
+infra/backend.hcl
