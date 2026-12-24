@@ -24,18 +24,24 @@ You need OpenTofu 1.10 or later and AWS credentials for the account.
 
 2. Copy `backend.hcl.example` to `backend.hcl` and fill in the bucket name.
 
-3. Create the infrastructure:
+3. If the account already has a GitHub Actions OIDC provider, set `create_github_oidc_provider` to
+   `false` in `terraform.tfvars` and commit the change. To check:
+
+   ```sh
+   aws iam list-open-id-connect-providers
+   ```
+
+4. Create the infrastructure:
 
    ```sh
    tofu init -backend-config=backend.hcl
    tofu apply
    ```
 
-   If the account already has a GitHub Actions OIDC provider, add
-   `-var create_github_oidc_provider=false`.
+5. Save each value in the `github_actions_variables` output as a repository variable in GitHub
+   (Settings > Secrets and variables > Actions > Variables).
 
-4. Save each value in the `github_actions_variables` output as a repository variable in GitHub
-   (Settings > Secrets and variables > Actions > Variables), then re-run the workflow on `main`.
+6. Deploy the site by running the "Build and Deploy" workflow on `main` from the Actions tab.
 
 ## Adding the domain
 
@@ -46,11 +52,8 @@ The site uses its CloudFront URL until `domain_name` is set. Before setting it, 
 - the zone has no existing A or AAAA record for `ybhov.com`, since creating a duplicate fails
 - no other CloudFront distribution lists `ybhov.com` as an alias
 
-Then create `terraform.tfvars` (ignored by git) and run `tofu apply`:
-
-```hcl
-domain_name = "ybhov.com"
-```
+Then set `domain_name = "ybhov.com"` in `terraform.tfvars`, run `tofu apply`, and commit the change.
+If it isn't committed, the next apply from another copy of the repository removes the domain.
 
 ## Removing the old CDK stack
 

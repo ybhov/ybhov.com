@@ -5,6 +5,7 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -58,7 +59,7 @@ jobs:
   # repository variables (see infra/README.md).
   deploy:
     needs: [build, infra]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_DEPLOY_ROLE_ARN != ''
     runs-on: ubuntu-latest
     concurrency: deploy
     permissions:
@@ -75,6 +76,10 @@ jobs:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
-      - run: aws s3 sync dist/ "s3://${{ vars.S3_BUCKET }}" --delete
+      # Assets have hashed names, so they are cached forever and uploaded before
+      # the HTML that uses them. Old ones are kept for pages that are still open.
+      - run: aws s3 sync dist/assets "s3://${{ vars.S3_BUCKET }}/assets" --cache-control "public,max-age=31536000,immutable"
+
+      - run: aws s3 sync dist "s3://${{ vars.S3_BUCKET }}" --exclude "assets/*" --cache-control "no-cache" --delete
 
       - run: aws cloudfront create-invalidation --distribution-id "${{ vars.CLOUDFRONT_ID }}" --paths "/*"

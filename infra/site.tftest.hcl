@@ -1,5 +1,11 @@
 # Runs against a mocked AWS provider, so no credentials are needed: `tofu test`.
 
+# Set here so the tests don't depend on the live values in terraform.tfvars.
+variables {
+  domain_name                 = null
+  create_github_oidc_provider = true
+}
+
 mock_provider "aws" {
   mock_data "aws_iam_policy_document" {
     defaults = { json = "{}" }
@@ -62,5 +68,33 @@ run "with_domain" {
   assert {
     condition     = length(aws_route53_record.site) == 2
     error_message = "Should create A and AAAA records."
+  }
+}
+
+run "access_is_restricted" {
+  assert {
+    condition = alltrue([
+      aws_s3_bucket_public_access_block.site.block_public_acls,
+      aws_s3_bucket_public_access_block.site.block_public_policy,
+      aws_s3_bucket_public_access_block.site.ignore_public_acls,
+      aws_s3_bucket_public_access_block.site.restrict_public_buckets,
+    ])
+    error_message = "The bucket should block all public access."
+  }
+
+  assert {
+    condition = anytrue([
+      for c in data.aws_iam_policy_document.site_bucket.statement[0].condition :
+      c.test == "StringEquals" && c.variable == "AWS:SourceArn" && c.values == tolist([aws_cloudfront_distribution.site.arn])
+    ])
+    error_message = "Only this CloudFront distribution should be able to read the bucket."
+  }
+
+  assert {
+    condition = anytrue([
+      for c in data.aws_iam_policy_document.deploy_assume.statement[0].condition :
+      c.test == "StringEquals" && c.variable == "token.actions.githubusercontent.com:sub" && c.values == tolist(["repo:ybhov/ybhov.com:ref:refs/heads/main"])
+    ])
+    error_message = "Only the main branch of this repository should be able to deploy."
   }
 }

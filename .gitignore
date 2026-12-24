@@ -35,4 +35,5 @@ coverage
 *.tfstate.*
 *.tfplan
 *.tfvars
+!infra/terraform.tfvars
 infra/backend.hcl
