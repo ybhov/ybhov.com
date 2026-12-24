@@ -17,10 +17,7 @@ const links = [
     <div class="content">
       <header>
         <h1>Ian Hovde</h1>
-        <p>
-          Hi! I'm Ian. I like to code and watch sports. I'm a software engineer and team lead at
-          Sharpen.
-        </p>
+        <p>Hi! I'm Ian. I like to code and watch sports. I'm an engineering manager at Sharpen.</p>
       </header>
       <section>
         <h2>Where I've worked</h2>

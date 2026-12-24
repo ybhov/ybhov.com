@@ -10,9 +10,9 @@ test('introduces Ian', async ({ page }) => {
 })
 
 test('lists every job', async ({ page }) => {
-  await expect(page.getByRole('listitem')).toHaveCount(5)
-  await expect(page.getByRole('listitem').first()).toContainText('Software Engineer Team Lead')
-  await expect(page.getByRole('listitem').first()).toContainText('Sharpen, June 2024 – Current')
+  await expect(page.getByRole('listitem')).toHaveCount(6)
+  await expect(page.getByRole('listitem').first()).toContainText('Engineering Manager')
+  await expect(page.getByRole('listitem').first()).toContainText('Sharpen, June 2025 – Current')
 })
 
 test('links to social profiles', async ({ page }) => {
